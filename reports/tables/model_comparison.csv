@@ -1,0 +1,4 @@
+model,design,validation_scope,rows,mae,rmse,source
+Clean CatBoost baseline,50/50 direct-MAE + RPM-RMSE,3-fold rolling OOF,28890,129.41778690592676,635.6314917310133,reports/source_metrics/clean_baseline_pooled_metrics.csv
+Observable regime gate,Target-free correlation gate + fitted expert,3-fold rolling OOF,28890,84.974519,625.707539,reports/source_metrics/observable_gate_metrics.csv
+Quote-neutral champion,Equal-seed structural CatBoost RPM ensemble,Jan–Jul → August neutral holdout,4759,81.20531848741352,613.3075974847161,three August seed prediction CSVs

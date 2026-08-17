@@ -1,0 +1,6 @@
+split,train_start,train_end,validation_start,validation_end,train_rows,validation_rows,purpose
+Rolling fold 1,2025-01-01,2025-04-30,2025-05-01,2025-06-30,19110,9696,Temporal OOF
+Rolling fold 2,2025-01-01,2025-06-30,2025-07-01,2025-08-31,28806,9671,Temporal OOF
+Rolling fold 3,2025-01-01,2025-08-31,2025-09-01,2025-10-31,38477,9523,Temporal OOF
+Neutral analogue,2025-01-01,2025-07-31,2025-08-01,2025-08-31,33718,4759,Regime-matched selection
+Final fit / blind,2025-01-01,2025-10-31,2025-11-01,2025-12-31,48000,12000,Final inference

@@ -1,0 +1,13 @@
+month,rows,valid_rows,quote_distance_spearman,quote_regime,dataset_role,quote_actual_rpm_spearman,gate_uses_target,target_metric_role
+2025-01,4918,4918,-0.7882681045209878,normal,Labeled train,0.9625090917986934,False,retrospective validation only
+2025-02,4337,4337,-0.7772981081847355,normal,Labeled train,0.9649753101314842,False,retrospective validation only
+2025-03,5036,5036,-0.7580395134947049,normal,Labeled train,0.9701203547197976,False,retrospective validation only
+2025-04,4819,4819,0.7731301354787692,inverted,Labeled train,-0.9633980928353878,False,retrospective validation only
+2025-05,4913,4913,0.7892606532856828,inverted,Labeled train,-0.9678736031405262,False,retrospective validation only
+2025-06,4783,4783,-0.7589681138795937,normal,Labeled train,0.9680634873962062,False,retrospective validation only
+2025-07,4912,4912,0.7762102181700596,inverted,Labeled train,-0.9646275531526654,False,retrospective validation only
+2025-08,4759,4759,0.018421147387280158,neutral,Labeled train,-0.022430840803301568,False,retrospective validation only
+2025-09,4670,4670,-0.7670584927848573,normal,Labeled train,0.966525716248358,False,retrospective validation only
+2025-10,4853,4853,0.7878999676134302,inverted,Labeled train,-0.9593080897496459,False,retrospective validation only
+2025-11,5836,5836,0.017764737987655058,neutral,Unlabeled inference,,False,unavailable (unlabeled)
+2025-12,6164,6164,0.011107966492391248,neutral,Unlabeled inference,,False,unavailable (unlabeled)

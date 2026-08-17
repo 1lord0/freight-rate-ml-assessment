@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotter-freight-rate"
+version = "0.1.0"
+description = "Leakage-safe freight-rate forecasting solution for the Spotter ML assessment"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "catboost>=1.2,<2",
+  "joblib>=1.4,<2",
+  "lightgbm>=4,<5",
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.5,<2",
+  "scipy>=1.13,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "reportlab>=4,<5",
+  "ruff>=0.9,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = ["score.py"]

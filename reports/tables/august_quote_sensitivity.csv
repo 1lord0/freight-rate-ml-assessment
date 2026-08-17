@@ -1,0 +1,5 @@
+strategy,definition,quote_dependent,rows,mae,rmse,mae_optimal_convex_weight
+Quote-neutral champion,"Equal average of structural CatBoost seeds 2026, 17, and 73",False,4759,81.20531848741352,613.3075974847161,1.0
+Normal quote formula,quote_signal × distance,True,4759,317.2564475858374,712.245795347117,0.0
+Fixed inverted formula,(4.1 − quote_signal) × distance,True,4759,315.7428041296491,719.3944987694437,0.0
+Formula midpoint,50% normal + 50% fixed inverted formula,True,4759,226.57390628283247,648.9020006514089,

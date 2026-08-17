@@ -1,0 +1,25 @@
+{
+  "selection_holdout": "Train 2025-01-01..2025-07-31, validate quote-neutral 2025-08-01..2025-08-31",
+  "selection_metrics": {
+    "rows": 4759,
+    "mae": 81.20531848741354,
+    "rmse": 613.3075974847161,
+    "bias": -27.450023702379227
+  },
+  "components": [
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_mae",
+      "weight": 0.3333333333333333
+    },
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_seed17",
+      "weight": 0.3333333333333333
+    },
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_seed73",
+      "weight": 0.3333333333333334
+    }
+  ],
+  "calibration_dollars": 0.0,
+  "rationale": "Equal seed averaging was more stable than in-sample weight fitting; quote and post-hoc cycle features are excluded."
+}

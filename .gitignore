@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+runs/
+models/
+scorer_results/
+reports/_build/
+
+# Assessment inputs are supplied separately and may be proprietary.
+train-test.csv
+validation.csv
+validation-predictions-template.csv
+december-chart-inputs.csv
+freight-rate-ml-assessment.pdf
+
+*.log
+.DS_Store
+Thumbs.db

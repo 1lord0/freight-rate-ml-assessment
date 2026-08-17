@@ -1,0 +1,2 @@
+scope,model,n,mae,rmse,mape,r2,bias,validation_protocol
+pooled,blend_equal_direct_rpm,28890,129.41778690592676,635.6314917310133,5.448187823358521,0.8255472395194672,-36.06125909581497,3-fold expanding two-month OOF

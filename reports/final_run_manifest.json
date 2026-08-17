@@ -1,0 +1,93 @@
+{
+  "run_id": "final_submission_v1",
+  "created_at_utc": "2026-08-17T18:41:47.166990+00:00",
+  "selection_basis": "January-July train to quote-neutral August holdout",
+  "quote_regime_requirement": "neutral",
+  "components": [
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_mae",
+      "weight": 0.3333333333333333,
+      "specification": {
+        "name": "cb_rpm_structural_honest_geo_d6_mae",
+        "target_mode": "rpm",
+        "family": "catboost",
+        "loss_function": "MAE",
+        "iterations": 900,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "random_strength": 0.4,
+        "bagging_temperature": 0.5,
+        "recency_half_life_days": null,
+        "trim_rpm_quantile": 0.0,
+        "feature_profile": "structural_honest_geo",
+        "random_seed": 2026
+      }
+    },
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_seed17",
+      "weight": 0.3333333333333333,
+      "specification": {
+        "name": "cb_rpm_structural_honest_geo_d6_seed17",
+        "target_mode": "rpm",
+        "family": "catboost",
+        "loss_function": "MAE",
+        "iterations": 900,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "random_strength": 0.4,
+        "bagging_temperature": 0.5,
+        "recency_half_life_days": null,
+        "trim_rpm_quantile": 0.0,
+        "feature_profile": "structural_honest_geo",
+        "random_seed": 17
+      }
+    },
+    {
+      "name": "cb_rpm_structural_honest_geo_d6_seed73",
+      "weight": 0.3333333333333334,
+      "specification": {
+        "name": "cb_rpm_structural_honest_geo_d6_seed73",
+        "target_mode": "rpm",
+        "family": "catboost",
+        "loss_function": "MAE",
+        "iterations": 900,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "random_strength": 0.4,
+        "bagging_temperature": 0.5,
+        "recency_half_life_days": null,
+        "trim_rpm_quantile": 0.0,
+        "feature_profile": "structural_honest_geo",
+        "random_seed": 73
+      }
+    }
+  ],
+  "calibration_dollars": 0.0,
+  "validation_prediction_summary": {
+    "rows": 12000,
+    "minimum": 193.28,
+    "maximum": 6804.09,
+    "mean": 2368.965283333333,
+    "p01": 346.2595,
+    "p05": 621.7435,
+    "median": 2046.4099999999999,
+    "p95": 4936.2885,
+    "p99": 5792.3158
+  },
+  "output_sha256": {
+    "validation_predictions.csv": "e4eef56974c6355bca13b5ac7551ca078b03a7f3f0fd0aa8743097c5c9fc212f",
+    "december_predictions.csv": "83792186352059e7ebc152d1b5eb591dab9523866988316e867f41b6061e60cf"
+  },
+  "packages": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "config_source": "configs/final_ensemble.json",
+  "config_sha256": "acb2d947223fbb6e2d180a386d8ee76fed0cc697fc31e0ff1ac3a2c9e6ead274"
+}
