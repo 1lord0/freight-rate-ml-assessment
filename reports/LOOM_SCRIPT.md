@@ -1,37 +1,37 @@
-# 2–3 Minute Loom Script
+# Concise Loom Transcript — About 2 Minutes
 
-## 0:00–0:25 — Problem and data
+## 0:00–0:25 — Problem and validation
 
-**Show:** repository README and the data timeline figure.
+**Show:** README and validation timeline.
 
-“I built a freight-rate forecasting pipeline for 48,000 labeled loads from January through October and generated predictions for 12,000 November–December loads. I treated this as a forward-forecasting problem, not a random train/test problem, so every primary validation split respects time.”
+“Hi, I’m Akif Eren. I trained on 48,000 labeled loads from January through October to predict 12,000 November and December loads.
 
-## 0:25–0:50 — Data quality and risk
+Because this is forecasting, I validated forward in time. The November and December targets are hidden, so I selected August as the closest labeled holdout. My reported result is a holdout estimate, not a hidden-test score.”
 
-**Show:** data-quality table.
+## 0:25–0:50 — Main data finding
 
-“The main data-quality findings were negative or missing weights, increased missingness in the inference period, 1.4 percent separated label-tail observations, and a meaningful cold-start shift: about 12 percent of validation loads contain one of eight cities never seen in training. Negative weights are repaired with an absolute-value rule plus explicit flags; missing values are fitted inside each fold. Tail rows remain in every primary metric.”
+**Show:** quote-regime figure.
 
-## 0:50–1:25 — Target-free regime discovery
+“The key finding is that the quote signal changes by month: useful, reversed, or neutral. November and December show the same target-free neutral pattern as August. Because quote formulas failed on the August holdout, the final model excludes all quote-related features.”
 
-**Show:** quote-regime chart.
+## 0:50–1:25 — Model and results
 
-“The most important finding is a quote-signal regime change. Using only unlabeled covariates, I measured monthly correlation between quote signal and distance. Historical months separate into strong negative, strong positive, and near-zero regimes. August is the only labeled neutral month. Both November and December are also decisively neutral. Historical target checks confirm that the quote is informative in the strong regimes and uninformative in August; normal or inverted quote formulas produce more than 300 dollars MAE on August. This is why the final estimator excludes every quote-derived feature.”
+**Show:** model-comparison and error-analysis figures.
 
-## 1:25–1:55 — Model and validation
+“The final estimate averages three CatBoost models. They predict rate per mile, then multiply by distance. The features cover distance, weight, equipment, market, calendar, and geography.
 
-**Show:** model-comparison and error-segment figures.
+Training on January through July and validating on August produced 81.21 dollars MAE. On 4,691 typical rows, MAE was about 31 dollars. Sixty-eight unusual label-tail rows dominated RMSE, and I kept them in the reported results.”
 
-“The final model predicts rate per mile with CatBoost, using structural distance, weight, equipment, market, generic calendar, and geographic features. I also removed raw high-cardinality city and lane tokens and excluded post-hoc calendar rules. Three seed replicas are averaged with fixed equal weights. On the matched January-through-July to August holdout, the ensemble reaches about 81 dollars MAE and 613 dollars RMSE. On the 4,691 central rows, MAE is about 31 dollars; the remaining error is dominated by 68 extreme label-tail rows. A combined forward-time plus unseen-city stress test reaches about 102 dollars MAE at the official 12 percent coverage.”
+## 1:25–1:50 — Robustness and reproducibility
 
-## 1:55–2:25 — Code and reproducibility
+**Show:** cold-start figure, configuration, and tests.
 
-**Show:** `src/freight_rate/final_training.py`, `configs/final_ensemble.json`, and tests.
+“About 12 percent of validation loads contain a new city. A combined future-time and unseen-city stress test achieved about 102 dollars MAE.
 
-“The code enforces schema, numeric ranges, temporal splits, quote invariance, feature exclusions, and one-to-one load-ID alignment. The final config is versioned, and each run records input hashes, package versions, component predictions, and output hashes. The tests and Ruff checks pass in CI even when proprietary input files are absent.”
+The repository includes time-safe feature fitting, data and ID checks, automated tests, and complete run instructions.”
 
-## 2:25–2:45 — Deliverables
+## 1:50–2:05 — Deliverables
 
-**Show:** official scorer output and December chart.
+**Show:** scorer output and December chart.
 
-“The final command trains on all labeled data, writes the exact 12,000-row submission and 31-day December scenario, then runs the unmodified official scorer. The repository includes complete run instructions, the report, prediction files, and this recording outline.”
+“Finally, the unchanged official scorer verifies the 12,000 predictions and 31-day December scenario. It checks submission validity, not hidden accuracy. The repository includes the report, predictions, source code, and chart. In production, I would monitor drift and retrain as new labels arrive. Thank you.”
