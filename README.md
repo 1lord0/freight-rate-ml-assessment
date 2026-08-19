@@ -133,4 +133,4 @@ tests/                            leakage, alignment, schema, and split tests
 - The selected feature profile has tests proving invariance to quote changes and exclusion of post-hoc cycle flags.
 - GitHub Actions runs Ruff and the synthetic unit tests even when proprietary assessment inputs are absent.
 
-See `reports/Freight_Rate_Assessment_Report.pdf` for the complete analysis, validation evidence, risk discussion, and official December chart. A concise recording outline is provided in `reports/LOOM_SCRIPT.md`.
+See `reports/Freight_Rate_Assessment_Report.pdf` for the complete analysis, validation evidence, risk discussion, and official December chart.
